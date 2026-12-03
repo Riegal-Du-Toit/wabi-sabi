@@ -1,20 +1,14 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
-import { Navbar } from '@/components/Navbar'
-import { Footer } from '@/components/Footer'
-import { ChatFloat } from '@/components/WhatsAppFloat'
-import { SwiperGallery } from '@/components/SwiperGallery'
+import { SiteChrome } from '@/components/SiteChrome'
 import { ScrollToTop } from '@/components/ScrollToTop'
 import { StructuredData } from '@/components/StructuredData'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'Wabi Sabi - Growth Begins Here',
-  description: 'Embracing imperfection to find perfect growth. We help businesses discover their natural path to sustainable success through mindful analytics and patient transformation.',
-  keywords: 'wabi sabi, business growth, analytics, mindful business, sustainable growth, Cape Town, South Africa, business transformation, profit optimization, business systems',
+  title: 'Wabi-sabi.click — We Make Business Faster',
+  description: 'Custom digital solutions that save customers time and help businesses grow. Fast applications, funnels, signups, instant quotations, business automation, and management systems.',
+  keywords: 'wabi sabi, fast applications, fast funnels, fast signups, instant quotations, business automation, management systems, custom digital solutions, Cape Town, South Africa',
   authors: [{ name: 'Wabi Sabi' }],
   creator: 'Wabi Sabi',
   publisher: 'Wabi Sabi',
@@ -33,8 +27,8 @@ export const metadata: Metadata = {
     apple: '/favicon.svg',
   },
   openGraph: {
-    title: 'Wabi-sabi Analytics - Growth Begins Here',
-    description: 'Embracing imperfection to find perfect growth. Mindful analytics and patient transformation for sustainable business success.',
+    title: 'Wabi-sabi.click — We Make Business Faster',
+    description: 'Faster applications. Faster signups. Faster conversions. Faster operations. Custom digital solutions that save time and help businesses grow.',
     url: 'https://wabi-sabi.click',
     siteName: 'Wabi Sabi',
     images: [
@@ -42,14 +36,14 @@ export const metadata: Metadata = {
         url: '/favicon.svg',
         width: 1200,
         height: 1200,
-        alt: 'Wabi Sabi - Growth Begins Here',
+        alt: 'Wabi-sabi.click — We make business faster',
         type: 'image/svg+xml',
       },
       {
         url: '/images/thumbnail.png',
         width: 1200,
         height: 630,
-        alt: 'Wabi Sabi - Growth Begins Here',
+        alt: 'Wabi-sabi.click — We make business faster',
       },
     ],
     locale: 'en_ZA',
@@ -57,8 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Wabi-sabi Analytics - Growth Begins Here',
-    description: 'Embracing imperfection to find perfect growth through mindful analytics.',
+    title: 'Wabi-sabi.click — We Make Business Faster',
+    description: 'Custom digital solutions for faster applications, signups, conversions, and operations.',
     images: ['/favicon.svg'],
     creator: '@wabisabi',
   },
@@ -103,7 +97,7 @@ export default function RootLayout({
         <meta name="msapplication-tap-highlight" content="no" />
         <StructuredData />
       </head>
-      <body className={`${inter.className} antialiased`}>
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
@@ -111,15 +105,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ScrollToTop />
-          <div className="flex flex-col min-h-screen">
-            <SwiperGallery />
-            <Navbar />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <ChatFloat />
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
       </body>
     </html>

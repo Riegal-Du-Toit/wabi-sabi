@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { generateOpenAIResponse } from '@/lib/openai-knowledge-base';
 
 // Forward chat messages to Wabi-Sabi dashboard
@@ -57,6 +57,7 @@ async function forwardToWabiSabiDashboard({
 
 export async function POST(request: Request) {
   try {
+    const supabase = getSupabase();
     const { message, conversation_id, sender_id, business_name, conversation_history } = await request.json();
 
     // Generate AI response using OpenAI with knowledge base and conversation history

@@ -30,7 +30,7 @@ export async function POST(request: Request) {
       business_name: business_name || conversation_id.replace(/-/g, ' '),
       user_email: user_email || 'anonymous',
       source: 'wabi-sabi-chat',
-      chat_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://wabi-sabi.click'}/chat/${conversation_id}`,
+      chat_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://wabi-sabi.click'}/`,
       priority: type === 'user' ? 'high' : 'normal',
       status: 'new',
       tags: ['chat', 'wabi-sabi', type === 'user' ? 'customer-message' : 'ai-response']

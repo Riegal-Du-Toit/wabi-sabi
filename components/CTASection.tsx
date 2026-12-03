@@ -39,7 +39,7 @@ export function CTASection() {
               </Link>
 
               <Link
-                href="/contact"
+                href="mailto:wabisabiclick2025@gmail.com"
                 className="group bg-transparent border border-amber-500/50 text-amber-400 px-8 py-4 rounded-xl font-bold text-lg hover:border-amber-400 transition-all duration-300 flex items-center space-x-3"
               >
                 <Calendar className="w-5 h-5" />

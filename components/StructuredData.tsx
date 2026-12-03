@@ -5,7 +5,7 @@ export function StructuredData() {
     name: 'Wabi Sabi',
     url: 'https://wabi-sabi.click',
     logo: 'https://wabi-sabi.click/favicon.svg',
-    description: 'Embracing imperfection to find perfect growth. We help businesses discover their natural path to sustainable success through mindful analytics and patient transformation.',
+    description: 'We make business faster. Custom digital solutions that save customers time and help businesses grow through fast applications, funnels, signups, instant quotations, business automation, and management systems.',
     sameAs: [
       'https://www.facebook.com/wabisabi',
       'https://www.twitter.com/wabisabi',
@@ -30,7 +30,7 @@ export function StructuredData() {
     '@type': 'LocalBusiness',
     name: 'Wabi Sabi',
     image: 'https://wabi-sabi.click/favicon.svg',
-    description: 'Business growth and analytics consulting',
+    description: 'Custom digital solutions for faster applications, signups, conversions, and business operations.',
     url: 'https://wabi-sabi.click',
     telephone: '+27-71-432-9190',
     email: 'wabisabiclick2025@gmail.com',

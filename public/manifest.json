@@ -1,0 +1,10 @@
+{
+  "name": "Wabi-sabi.click",
+  "short_name": "Wabi-sabi",
+  "description": "We make business faster. Custom digital solutions that save time and help businesses grow.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f8f5ee",
+  "theme_color": "#7b801a",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

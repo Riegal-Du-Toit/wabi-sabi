@@ -16,7 +16,7 @@ export function Header() {
 
   const links = [
     {
-      label: 'System',
+      label: 'Home',
       href: '/',
     },
     {
@@ -24,20 +24,8 @@ export function Header() {
       href: '/portfolio',
     },
     {
-      label: 'Work',
-      href: '/work-with-us',
-    },
-    {
-      label: 'Support Desk',
-      href: '/support-desk',
-    },
-    {
-      label: 'Contact',
-      href: '/contact',
-    },
-    {
-      label: 'Apps',
-      href: '/components-or-apps',
+      label: 'Services',
+      href: '/#services',
     },
   ];
 

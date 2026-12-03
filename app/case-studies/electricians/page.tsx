@@ -137,7 +137,7 @@ export default function ElectriciansPage() {
               Take the Profit Quiz
             </Link>
             <Link
-              href="/work-with-us"
+              href="/#services"
               className="border border-slate-600 text-slate-300 hover:border-slate-500 hover:text-white px-8 py-4 rounded-lg font-medium text-lg transition-all duration-300"
             >
               Work With Us

@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
-import { supabase } from '@/lib/supabase';
+import { getSupabase } from '@/lib/supabase';
 import { Message } from '@/lib/supabase';
 import MessageBubble from './MessageBubble';
 import MessageInput from './MessageInput';
@@ -13,6 +13,7 @@ export default function ChatWindow({
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [configurationError, setConfigurationError] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
   const [initialMessage, setInitialMessage] = useState<string>("");
@@ -30,6 +31,14 @@ export default function ChatWindow({
 
   useEffect(() => {
     // Generate unique session ID for this chat session
+    let supabase: ReturnType<typeof getSupabase>;
+    try {
+      supabase = getSupabase();
+    } catch {
+      setConfigurationError(true);
+      setIsLoading(false);
+      return;
+    }
     const generateSessionId = () => {
       const timestamp = Date.now();
       const random = Math.random().toString(36).substring(2, 15);
@@ -45,7 +54,7 @@ export default function ChatWindow({
     setIsLoading(false);
 
     // Send initial AI welcome message after a brief delay
-    setTimeout(() => {
+    const welcomeTimer = setTimeout(() => {
       sendInitialWelcomeMessage(currentSessionId);
     }, 1000);
 
@@ -87,6 +96,7 @@ export default function ChatWindow({
       .subscribe();
 
     return () => {
+      clearTimeout(welcomeTimer);
       supabase.removeChannel(channel);
     };
   }, [businessId]);
@@ -120,7 +130,7 @@ What brings you here today? 🌿`;
       setWelcomeSent(true); // Mark as sent to prevent duplicates
 
       // Insert welcome message into database
-      await supabase
+      await getSupabase()
         .from("messages")
         .insert([{
           conversation_id: sessionId,
@@ -140,6 +150,7 @@ What brings you here today? 🌿`;
     setIsSending(true);
     try {
       // Generate a guest user ID if no user is logged in
+      const supabase = getSupabase();
       const { data: { user } } = await supabase.auth.getUser();
       const senderId = user?.id || `guest-${Date.now()}`;
 
@@ -233,6 +244,15 @@ What brings you here today? 🌿`;
   };
 
 
+  if (configurationError) {
+    return (
+      <div role="status" className="rounded-2xl bg-white p-8 text-center text-slate-800">
+        <p>Chat is currently unavailable.</p>
+        <a href="mailto:wabisabiclick2025@gmail.com" className="mt-3 inline-block underline">Contact Wabi-Sabi</a>
+      </div>
+    );
+  }
+
   if (isLoading) {
     return (
       <div className="flex flex-col h-[75vh] bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200/50">
@@ -272,7 +292,7 @@ What brings you here today? 🌿`;
               Welcome to Wabi-Sabi Chat
             </h3>
             <p className="text-slate-700 text-xs sm:text-sm max-w-xs sm:max-w-sm">
-              Ask us anything about revealing hidden income flows in your business. We're here to help!
+              Ask us anything about revealing hidden income flows in your business. We&apos;re here to help!
             </p>
           </div>
         ) : (

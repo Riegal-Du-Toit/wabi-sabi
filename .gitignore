@@ -70,3 +70,5 @@ jspm_packages/
 # Temporary folders
 tmp/
 temp/
+output/landing-qa/
+*.tsbuildinfo

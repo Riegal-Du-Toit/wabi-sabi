@@ -158,7 +158,7 @@ export const WABI_SABI_KNOWLEDGE_BASE = {
         "Seamless dashboard integration",
         "Privacy-focused conversations"
       ],
-      url: "/chat/wabi-sabi-business"
+      url: "/"
     },
 
     portfolioApps: {

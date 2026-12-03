@@ -9,25 +9,21 @@ export function Footer() {
 
   const footerLinks = {
     navigation: [
-      { name: 'The System', href: '/' },
+      { name: 'Home', href: '/' },
       { name: 'Portfolio', href: '/portfolio' },
-      { name: 'Support Desk', href: '/support-desk' },
-      { name: 'Work With Us', href: '/work-with-us' },
-      { name: 'Contact Us', href: '/contact' },
-      { name: 'Components / Apps', href: '/components-or-apps' },
+      { name: 'Services', href: '/#services' },
+      { name: 'Email Us', href: 'mailto:wabisabiclick2025@gmail.com' },
     ],
     resources: [
       { name: 'Take the Profit Quiz', href: '/funnel/quiz.html' },
-      { name: 'Growth Insights', href: '/blog' },
       { name: 'Case Studies', href: '/portfolio' },
-      { name: 'Support Services', href: '/support-desk' },
-      { name: 'Philosophy', href: '/about' },
+      { name: 'Philosophy', href: '/#about' },
       { name: 'Privacy Policy', href: '/privacy' },
     ]
   }
 
   const socialLinks = [
-    { icon: Linkedin, href: 'https://linkedin.com/company/fWabi-Sabis', label: 'LinkedIn' },
+      { icon: Linkedin, href: 'https://linkedin.com/company/fWabi-Sabis', label: 'LinkedIn' },
     { icon: Twitter, href: 'https://twitter.com/fWabi-Sabisdev', label: 'Twitter' },
     { icon: Github, href: 'https://github.com/fWabi-Sabisdev', label: 'GitHub' },
     { icon: Instagram, href: 'https://instagram.com/fWabi-Sabis.dev', label: 'Instagram' },

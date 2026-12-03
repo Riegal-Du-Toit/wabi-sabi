@@ -166,7 +166,7 @@ function PortfolioPageClient() {
                 <Link href="/funnel/quiz.html" className="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-md font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 inline-block text-center">
                   Take the Profit Quiz
                 </Link>
-                <Link href="/work-with-us" className="border border-slate-600 text-slate-300 hover:border-slate-500 hover:text-white px-8 py-4 rounded-md font-medium text-lg transition-all duration-300 inline-block text-center">
+                <Link href="/#services" className="border border-slate-600 text-slate-300 hover:border-slate-500 hover:text-white px-8 py-4 rounded-md font-medium text-lg transition-all duration-300 inline-block text-center">
                   Work With Us
                 </Link>
               </div>
@@ -310,7 +310,7 @@ function PortfolioPageClient() {
             <Link href="/funnel/quiz.html" className="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-6 py-3 rounded-md font-light text-base transition-colors border border-amber-400/20">
               Take the Profit Quiz (3 minutes)
             </Link>
-            <Link href="/work-with-us" className="bg-transparent border border-slate-600/50 text-slate-300 hover:border-slate-500 hover:text-white px-6 py-3 rounded-md font-light text-base transition-colors">
+            <Link href="/#services" className="bg-transparent border border-slate-600/50 text-slate-300 hover:border-slate-500 hover:text-white px-6 py-3 rounded-md font-light text-base transition-colors">
               Book a Growth Session
             </Link>
           </div>
