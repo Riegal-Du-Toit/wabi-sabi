@@ -7,9 +7,9 @@ import '../landing.css'
 import './services.css'
 
 export const metadata: Metadata = {
-  title: 'Fast Applications, Funnels & Business Systems | Wabi-sabi.click',
+  title: 'What we build | Wabi-sabi.click',
   description: 'We make business faster. Fast applications, funnels, signups, instant quotations, business automation and management systems built around how you work.',
-  alternates: { canonical: '/services' },
+  alternates: { canonical: '/what-we-build' },
 }
 
 const email = 'mailto:wabisabiclick2025@gmail.com?subject=Discuss%20a%20project'

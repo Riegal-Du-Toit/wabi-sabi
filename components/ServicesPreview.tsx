@@ -109,7 +109,7 @@ export function ServicesPreview() {
 
               {/* Learn More Link */}
               <Link
-                href="/services"
+                href="/what-we-build"
                 className={`inline-flex items-center text-sm font-semibold bg-gradient-to-r ${service.color} bg-clip-text text-transparent hover:underline transition-all duration-300`}
               >
                 Learn More →
@@ -127,7 +127,7 @@ export function ServicesPreview() {
           className="text-center mt-16"
         >
           <Link
-            href="/services"
+            href="/what-we-build"
             className="inline-flex items-center bg-flow-blue hover:bg-flow-purple text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300"
           >
             View All Services

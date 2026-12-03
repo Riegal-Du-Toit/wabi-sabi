@@ -11,7 +11,7 @@ export function Footer() {
     navigation: [
       { name: 'Home', href: '/' },
       { name: 'Portfolio', href: '/portfolio' },
-      { name: 'Services', href: '/#services' },
+      { name: 'What we build', href: '/what-we-build' },
       { name: 'Email Us', href: 'mailto:wabisabiclick2025@gmail.com' },
     ],
     resources: [

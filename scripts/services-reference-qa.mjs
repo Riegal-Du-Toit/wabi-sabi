@@ -23,7 +23,7 @@ try {
   await Promise.all([send('Page.enable'), send('Runtime.enable')])
   for (const width of process.env.SERVICES_QA_WIDTHS?.split(',').map(Number) || [1440, 752, 441, 390, 360]) {
     await send('Emulation.setDeviceMetricsOverride', { width, height: 950, deviceScaleFactor: 1, mobile: false })
-    await send('Page.navigate', { url: 'http://127.0.0.1:3010/services' })
+    await send('Page.navigate', { url: 'http://127.0.0.1:3010/what-we-build' })
     let ready = false
     for (let i = 0; i < 120; i++) { ready = await evaluate("document.readyState==='complete' && !!document.querySelector('.services-contact')"); if (ready) break; await delay(200) }
     assert(ready, 'Page loads')

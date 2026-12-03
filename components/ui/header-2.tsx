@@ -24,8 +24,8 @@ export function Header() {
       href: '/portfolio',
     },
     {
-      label: 'Services',
-      href: '/#services',
+      label: 'What we build',
+      href: '/what-we-build',
     },
   ];
 

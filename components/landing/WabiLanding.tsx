@@ -153,13 +153,13 @@ function Header() {
 
   return <header ref={header} className={`wabi-header${hidden ? ' is-hidden' : ''}${scrolled ? ' is-scrolled' : ''}`} onFocusCapture={() => setHidden(false)}>
     <nav className="wabi-nav" aria-label="Main navigation">
-      <div className="nav-left"><a href="#home">Home</a><a href="/services">Services</a><a href="#work">Work</a></div>
+      <div className="nav-left"><a href="#home">Home</a><a href="/what-we-build">What we build</a><a href="#work">Work</a></div>
       <Wordmark />
       <div className="nav-right"><a href="#about">About</a><a className="get-started" href="mailto:wabisabiclick2025@gmail.com">Get Started <ArrowRight aria-hidden="true" /></a></div>
       <button ref={trigger} className="mobile-menu-button" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-controls="mobile-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
     </nav>
     <nav id="mobile-navigation" className={`mobile-navigation ${open ? 'is-open' : ''}`} aria-label="Mobile navigation" hidden={!open}>
-      {[['Home', '#home'], ['Services', '/services'], ['Work', '#work'], ['About', '#about'], ['Get Started', 'mailto:wabisabiclick2025@gmail.com']].map(([label, href]) => <a href={href} key={label} onClick={() => setOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></a>)}
+      {[['Home', '#home'], ['What we build', '/what-we-build'], ['Work', '#work'], ['About', '#about'], ['Get Started', 'mailto:wabisabiclick2025@gmail.com']].map(([label, href]) => <a href={href} key={label} onClick={() => setOpen(false)}>{label}<ArrowUpRight aria-hidden="true" /></a>)}
     </nav>
   </header>
 }
@@ -228,7 +228,7 @@ function Portfolio({ openProject }: { openProject: (project: number) => void }) 
 export function LandingFooter({ openLegal, homepageLinks = false }: { openLegal: (name: 'privacy' | 'terms') => void; homepageLinks?: boolean }) {
   return <footer id="contact" className="wabi-footer">
     <div className="footer-top">
-      <nav className="footer-column" aria-label="Footer navigation"><p className="footer-label">Explore</p><a href={homepageLinks ? '/#home' : '#home'}>Home</a><a href={homepageLinks ? '/#about' : '#about'}>About</a><a href="/services">Services</a><a href={homepageLinks ? '/#work' : '#work'}>Work</a></nav>
+      <nav className="footer-column" aria-label="Footer navigation"><p className="footer-label">Explore</p><a href={homepageLinks ? '/#home' : '#home'}>Home</a><a href={homepageLinks ? '/#about' : '#about'}>About</a><a href="/what-we-build">What we build</a><a href={homepageLinks ? '/#work' : '#work'}>Work</a></nav>
       <nav className="footer-column" aria-label="Social links"><p className="footer-label">Follow</p><a href="https://instagram.com/fWabi-Sabis.dev" target="_blank" rel="noreferrer">Instagram</a><a href="https://twitter.com/fWabi-Sabisdev" target="_blank" rel="noreferrer">X</a></nav>
       <address className="footer-column footer-contact"><p className="footer-label">Let’s make business faster</p><a className="footer-email" href="mailto:wabisabiclick2025@gmail.com">wabisabiclick2025@gmail.com</a><p className="footer-label footer-call-label">Give us a call</p><a className="footer-phone" href="tel:+27714329190">+27 71 432 9190</a></address>
     </div>
