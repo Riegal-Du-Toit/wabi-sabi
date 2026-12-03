@@ -3,11 +3,8 @@
 import { motion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
-import InlineCaseStudyGallery, { InlineGalleryItem } from '@/components/InlineCaseStudyGallery'
-import { WebsiteGallery } from '@/components/WebsiteGallery'
 import { Stethoscope, PawPrint, Building2 } from 'lucide-react'
 import { Hero3DCarousel, HeroCarouselSlide } from '@/components/Hero3DCarousel'
-import { websiteShowcases, type WebsiteShowcase } from '@/data/websiteShowcases'
 
 export default function PortfolioPage() {
   return <PortfolioPageClient />
@@ -69,17 +66,6 @@ function PortfolioPageClient() {
       badgeIcon: <Building2 className="h-10 w-10 text-white" strokeWidth={2.6} />
     },
   ]
-
-  const websiteGalleryItems: InlineGalleryItem[] = websiteShowcases.map((project: WebsiteShowcase) => ({
-    id: project.id,
-    name: project.name,
-    icon: project.icon,
-    accent: project.accent,
-    tagline: project.tagline,
-    href: project.href,
-    image: project.image,
-    ctaLabel: project.ctaLabel,
-  }))
 
   useEffect(() => {
     setMounted(true)
@@ -163,9 +149,6 @@ function PortfolioPageClient() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/funnel/quiz.html" className="bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-md font-bold text-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 inline-block text-center">
-                  Take the Profit Quiz
-                </Link>
                 <Link href="/#services" className="border border-slate-600 text-slate-300 hover:border-slate-500 hover:text-white px-8 py-4 rounded-md font-medium text-lg transition-all duration-300 inline-block text-center">
                   Work With Us
                 </Link>
@@ -185,24 +168,6 @@ function PortfolioPageClient() {
           </div>
         </div>
       </section>
-
-      {/* RollerDeck Case Studies */}
-      <section id="case-studies" className="py-16 bg-slate-950 scroll-mt-32 lg:scroll-mt-48">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-light text-white mb-4 tracking-wide font-sora">
-              Quiet shifts. Doubled efficiency.
-            </h2>
-            <p className="text-xl text-slate-300 max-w-xl mx-auto font-light opacity-80">
-              Automated flows with simple, reliable precision.
-            </p>
-          </div>
-
-          <InlineCaseStudyGallery />
-        </div>
-      </section>
-
-      <WebsiteGallery />
 
       {/* Video Testimonials Section */}
       <section className="py-16 bg-slate-900">
@@ -289,9 +254,6 @@ function PortfolioPageClient() {
           </div>
           
           <div className="text-center mt-8">
-            <Link href="/funnel/quiz.html" className="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-6 py-3 rounded-md font-light text-base transition-colors inline-block border border-amber-400/20">
-              Take the Profit Shift Quiz
-            </Link>
           </div>
         </div>
       </section>
@@ -307,9 +269,6 @@ function PortfolioPageClient() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/funnel/quiz.html" className="bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 px-6 py-3 rounded-md font-light text-base transition-colors border border-amber-400/20">
-              Take the Profit Quiz (3 minutes)
-            </Link>
             <Link href="/#services" className="bg-transparent border border-slate-600/50 text-slate-300 hover:border-slate-500 hover:text-white px-6 py-3 rounded-md font-light text-base transition-colors">
               Book a Growth Session
             </Link>

@@ -15,7 +15,6 @@ export function Footer() {
       { name: 'Email Us', href: 'mailto:wabisabiclick2025@gmail.com' },
     ],
     resources: [
-      { name: 'Take the Profit Quiz', href: '/funnel/quiz.html' },
       { name: 'Case Studies', href: '/portfolio' },
       { name: 'Philosophy', href: '/#about' },
       { name: 'Privacy Policy', href: '/privacy' },
@@ -104,12 +103,6 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-bold mb-6">Start Your Journey</h3>
             <div className="space-y-4">
-              <Link
-                href="/funnel/quiz.html"
-                className="block bg-gradient-to-r from-amber-500 to-orange-400 text-white px-4 py-2 rounded-lg font-semibold hover:shadow-lg transition-all duration-300 text-center"
-              >
-                Take the Profit Quiz
-              </Link>
               <a
                 href="https://cal.com/riegal-du-toit/30min"
                 target="_blank"
