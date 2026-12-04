@@ -8,7 +8,7 @@ import { SwiperGallery } from '@/components/SwiperGallery'
 /** The reference homepage has its own navigation and combined CTA/footer. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  if (pathname === '/' || pathname === '/what-we-build') return <main>{children}</main>
+  if (pathname === '/' || pathname === '/what-we-build' || pathname === '/kervox') return <main>{children}</main>
 
   return (
     <>

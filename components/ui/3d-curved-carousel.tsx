@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { motion, useInView, useMotionValue, useSpring, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 
 type CurvedSlide = { id: string; label: string; content: ReactNode }
 
@@ -43,8 +43,8 @@ function CurvedCard({ slide, index, count, position, step, active, select, reduc
 }
 
 /** A curved DOM carousel: preserves live card text, links, and the supplied design. */
-export default function CurvedCarousel({ slides, label = 'Services', initialIndex = 0 }: {
-  slides: CurvedSlide[]; label?: string; initialIndex?: number
+export default function CurvedCarousel({ slides, label = 'Services', initialIndex = 0, scrollProgress }: {
+  slides: CurvedSlide[]; label?: string; initialIndex?: number; scrollProgress?: MotionValue<number>
 }) {
   const count = slides.length
   const root = useRef<HTMLDivElement>(null)
@@ -102,6 +102,13 @@ export default function CurvedCarousel({ slides, label = 'Services', initialInde
     else position.set(next)
   }, [count, position, reduced])
 
+  useEffect(() => {
+    if (!scrollProgress) return
+    const update = (progress: number) => go(Math.max(0, Math.min(1, (progress - .2) / .75)) * (count - 1))
+    update(scrollProgress.get())
+    return scrollProgress.on('change', update)
+  }, [scrollProgress, count, go])
+
   const select = (index: number) => go(target.current + wrap(index - wrap(target.current, count) + count / 2, count) - count / 2)
 
   useEffect(() => {
@@ -137,10 +144,10 @@ export default function CurvedCarousel({ slides, label = 'Services', initialInde
   }, [])
 
   useEffect(() => {
-    if (paused || hovered || focused || dragging || reduced || !inView || !pageVisible || count < 2) return
+    if (scrollProgress || paused || hovered || focused || dragging || reduced || !inView || !pageVisible || count < 2) return
     const timer = window.setInterval(() => go(target.current + 1), 4800)
     return () => window.clearInterval(timer)
-  }, [paused, hovered, focused, dragging, reduced, inView, pageVisible, count, go])
+  }, [scrollProgress, paused, hovered, focused, dragging, reduced, inView, pageVisible, count, go])
 
   if (!count) return null
 
@@ -150,6 +157,7 @@ export default function CurvedCarousel({ slides, label = 'Services', initialInde
     onKeyDown={(event) => {
       setCursorMode(null)
       if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) setPaused(true)
       if (event.key === 'ArrowRight') { event.preventDefault(); go(target.current + 1) }
       if (event.key === 'ArrowLeft') { event.preventDefault(); go(target.current - 1) }
       if (event.key === 'Home') { event.preventDefault(); go(target.current - wrap(target.current, count)) }
@@ -159,7 +167,7 @@ export default function CurvedCarousel({ slides, label = 'Services', initialInde
     <motion.div id={stageId} className={`curved-carousel-stage${dragging ? ' is-dragging' : ''}${cursorMode ? ' has-guided-cursor' : ''}`} tabIndex={0} aria-label="Drag or use left and right arrow keys to explore services"
       onPointerEnter={trackPointer} onPointerMove={trackPointer} onPointerLeave={() => setCursorMode(null)}
       onPointerCancel={() => { setDragging(false); setCursorMode(null) }}
-      onPointerDownCapture={() => { dragged.current = false }}
+      onPointerDownCapture={() => { dragged.current = false; setPaused(true) }}
       onDragStart={(event) => event.preventDefault()}
       onPanStart={() => { dragStart.current = position.get(); position.jump(position.get()); setDragging(true) }}
       onPan={(_, info) => {
@@ -181,12 +189,11 @@ export default function CurvedCarousel({ slides, label = 'Services', initialInde
     </motion.div>
     <div className="curved-carousel-controls">
       <span className="curved-carousel-count"><strong>{String(active + 1).padStart(2, '0')}</strong><span> / {String(count).padStart(2, '0')}</span></span>
+      <div className="curved-carousel-dots">{slides.map((slide, index) => <button key={slide.id} type="button" className={index === active ? 'active' : ''} onClick={() => { setPaused(true); select(index) }} aria-label={`Show ${slide.label}`} aria-current={index === active ? 'true' : undefined} aria-controls={stageId} />)}</div>
       <div className="curved-carousel-navigation">
-        <button type="button" onClick={() => go(target.current - 1)} aria-label="Previous service" aria-controls={stageId}><ArrowLeft /></button>
-        <div className="curved-carousel-dots">{slides.map((slide, index) => <button key={slide.id} type="button" className={index === active ? 'active' : ''} onClick={() => select(index)} aria-label={`Show ${slide.label}`} aria-current={index === active ? 'true' : undefined} aria-controls={stageId} />)}</div>
-        <button type="button" onClick={() => go(target.current + 1)} aria-label="Next service" aria-controls={stageId}><ArrowRight /></button>
+        <button type="button" onClick={() => { setPaused(true); go(target.current - 1) }} aria-label="Previous service" aria-controls={stageId}><ArrowLeft /></button>
+        <button type="button" onClick={() => { setPaused(true); go(target.current + 1) }} aria-label="Next service" aria-controls={stageId}><ArrowRight /></button>
       </div>
-      <button className="curved-carousel-play" type="button" onClick={() => setPaused(!paused)} aria-label={paused ? 'Enable automatic rotation' : 'Pause automatic rotation'} aria-pressed={paused} disabled={reduced}>{paused || reduced ? <Play /> : <Pause />}</button>
     </div>
     <span className="sr-only" aria-live={focused || paused ? 'polite' : 'off'} aria-atomic="true">{slides[active]?.label}, service {active + 1} of {count}</span>
   </div>
